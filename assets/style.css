@@ -8,9 +8,8 @@
   --ink: #141617;
   --ink-2: #5c6069;
   --line: #e0e1e5;
-  --red: #fa0030;        /* 브랜드 레드: 큰 글자와 장식 */
-  --red-field: #e8002e;  /* 흰 작은 글씨가 올라가는 바탕. 대비 4.5:1을 넘기려고 아주 조금 진하게 */
-  --blush: #ffeef1;
+  --red: #c8374d;        /* 브랜드 레드(#fa0030)를 차분하게 낮춘 색. 흰 글씨 5.1:1, 바탕 위 글씨 4.9:1 */
+  --blush: #f8ecee;
 
   --display: "Hahmlet", "Nanum Myeongjo", serif;
   --sans: "IBM Plex Sans KR", system-ui, -apple-system, "Apple SD Gothic Neo", sans-serif;
@@ -21,9 +20,9 @@
 }
 
 /* 문마다: 바탕, 바탕 위 글자, 큰 글자, 강조(버튼과 표시) */
-.g-enter { --field: var(--red-field); --on: #fff;       --on-2: #fff;         --glyph: #fff;       --accent: var(--red-field); --accent-on: #fff; }
+.g-enter { --field: var(--red); --on: #fff;       --on-2: #fff;         --glyph: #fff;       --accent: var(--red); --accent-on: #fff; }
 .g-cross { --field: var(--ink);       --on: #fff;       --on-2: rgba(255, 255, 255, .72); --glyph: var(--red); --accent: var(--ink); --accent-on: #fff; }
-.g-keep  { --field: var(--blush);     --on: var(--ink); --on-2: var(--ink-2); --glyph: var(--red); --accent: var(--red-field); --accent-on: #fff; }
+.g-keep  { --field: var(--blush);     --on: var(--ink); --on-2: var(--ink-2); --glyph: var(--red); --accent: var(--red); --accent-on: #fff; }
 
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
@@ -40,11 +39,11 @@ body {
 img { display: block; max-width: 100%; height: auto; }
 a { color: inherit; }
 button { font: inherit; color: inherit; }
-:focus-visible { outline: 3px solid var(--red-field); outline-offset: 3px; }
+:focus-visible { outline: 3px solid var(--red); outline-offset: 3px; }
 .g-enter .scene :focus-visible, .closing :focus-visible { outline-color: #fff; }
 .g-cross .scene :focus-visible { outline-color: var(--red); }
 .g-keep .scene :focus-visible { outline-color: var(--ink); }
-.scene .win :focus-visible { outline-color: var(--red-field); }
+.scene .win :focus-visible { outline-color: var(--red); }
 
 .skip {
   position: absolute; left: 1rem; top: -4rem; z-index: 300;
@@ -69,7 +68,7 @@ button { font: inherit; color: inherit; }
   transition: background-color .2s, color .2s;
 }
 .bar nav a:hover { background: rgba(20, 22, 23, .07); }
-.bar nav a[aria-current="true"] { background: var(--red-field); color: #fff; }
+.bar nav a[aria-current="true"] { background: var(--red); color: #fff; }
 .bar-links { display: flex; gap: 1rem; margin: 0; font-size: .9rem; }
 .bar-links a { text-decoration: none; color: var(--ink-2); }
 .bar-links a:hover { color: var(--ink); text-decoration: underline; }
@@ -223,7 +222,7 @@ button { font: inherit; color: inherit; }
 }
 .win-tab:hover { background: var(--paper); border-color: var(--ink-2); }
 .win-close { display: none; background: var(--ink); border-color: var(--ink); color: #fff; }
-.win-close:hover { background: var(--red-field); border-color: var(--red-field); }
+.win-close:hover { background: var(--red); border-color: var(--red); }
 .win-body { position: relative; flex: 1; min-height: 0; background: var(--paper); }
 .win-body iframe {
   position: absolute; inset: 0; width: 100%; height: 100%;
@@ -240,7 +239,7 @@ button { font: inherit; color: inherit; }
 .cover-btn {
   display: inline-flex; align-items: center; gap: .6rem;
   padding: .95rem 1.5rem; border-radius: 999px;
-  background: var(--red-field); color: #fff;
+  background: var(--red); color: #fff;
   font-weight: 600; font-size: 1.05rem;
   box-shadow: 0 12px 30px rgba(0, 0, 0, .28);
   transition: transform .25s var(--ease), box-shadow .25s var(--ease);
@@ -357,7 +356,7 @@ button { font: inherit; color: inherit; }
   display: inline-flex; align-items: center; min-height: 3.4rem;
   padding: .9rem 1.6rem; border-radius: 999px;
   font-weight: 600; font-size: 1.1rem; text-decoration: none;
-  background: var(--red-field); color: #fff;
+  background: var(--red); color: #fff;
   box-shadow: 0 0 0 2px var(--ink);
   transition: transform .2s var(--ease), box-shadow .2s var(--ease);
 }
@@ -370,7 +369,7 @@ button { font: inherit; color: inherit; }
 
 /* ------------------------------------------------------------ closing */
 .closing {
-  background: var(--red-field); color: #fff;
+  background: var(--red); color: #fff;
   padding: clamp(5rem, 15vh, 9rem) var(--gutter) 2.5rem;
 }
 .close-h { margin: 0 0 clamp(2.5rem, 7vh, 4rem); font: 800 clamp(2.6rem, 1rem + 6vw, 6.6rem)/1.04 var(--display); letter-spacing: -.035em; }
@@ -384,7 +383,7 @@ button { font: inherit; color: inherit; }
   border: 2px solid #fff;
   transition: background-color .2s, color .2s;
 }
-.close-links a:hover { background: #fff; color: var(--red-field); }
+.close-links a:hover { background: #fff; color: var(--red); }
 .foot { margin: 0; font-size: .85rem; color: #fff; }
 
 /* ------------------------------------------------------------ responsive */
